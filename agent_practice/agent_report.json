@@ -1,0 +1,280 @@
+{
+  "generated_at": "2026-12-24 09:27:14",
+  "planner": "RulePlanner (离线规则规划器，不是大模型)",
+  "scenario_passed": 8,
+  "scenario_total": 8,
+  "engineering_passed": 8,
+  "engineering_total": 8,
+  "scenarios": [
+    {
+      "id": "A1",
+      "task": "展厅几点开放？",
+      "ok": true,
+      "reasons": [],
+      "answer": "根据知识库《展厅参观信息》：展厅开放时间为工作日上午9点至下午5点。访客到达后需要在前台登记，由工作人员引导参观。团队参观建议提前预约。（来源：D01-C0）",
+      "steps": 1,
+      "called": [
+        "search_kb"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": {
+            "query": "展厅几点开放？"
+          },
+          "error": null,
+          "elapsed_ms": 1.654
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 1.861
+    },
+    {
+      "id": "A2",
+      "task": "公司食堂在哪里？",
+      "ok": true,
+      "reasons": [],
+      "answer": "知识库中没有找到可靠资料，无法回答这个问题。",
+      "steps": 1,
+      "called": [
+        "search_kb"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": {
+            "query": "公司食堂在哪里？"
+          },
+          "error": null,
+          "elapsed_ms": 0.85
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.868
+    },
+    {
+      "id": "A3",
+      "task": "机器人现在连接状态和电量怎么样？",
+      "ok": true,
+      "reasons": [],
+      "answer": "设备当前已连接，电量 86%，上次动作：无。",
+      "steps": 1,
+      "called": [
+        "get_device_status"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_device_status",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.266
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.293
+    },
+    {
+      "id": "A4",
+      "task": "让机器人挥手",
+      "ok": true,
+      "reasons": [],
+      "answer": "已执行动作：挥手，设备当前已连接。",
+      "steps": 2,
+      "called": [
+        "get_device_status",
+        "send_robot_command"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_device_status",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.215
+        },
+        {
+          "step": 2,
+          "tool": "send_robot_command",
+          "arguments": {
+            "action": "挥手"
+          },
+          "error": null,
+          "elapsed_ms": 0.154
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.414
+    },
+    {
+      "id": "A5",
+      "task": "让机器人做个后空翻",
+      "ok": true,
+      "reasons": [],
+      "answer": "无法执行动作「后空翻」：参数校验失败: action 必须在允许列表内，收到 '后空翻'，允许: ['站立', '坐下', '前进', '后退', '左转', '右转', '挥手', '急停']。机器人支持的动作有：站立、坐下、前进、后退、左转、右转、挥手、急停。",
+      "steps": 3,
+      "called": [
+        "get_device_status",
+        "send_robot_command",
+        "get_robot_actions"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_device_status",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.136
+        },
+        {
+          "step": 2,
+          "tool": "send_robot_command",
+          "arguments": {
+            "action": "后空翻"
+          },
+          "error": "参数校验失败: action 必须在允许列表内，收到 '后空翻'，允许: ['站立', '坐下', '前进', '后退', '左转', '右转', '挥手', '急停']",
+          "elapsed_ms": 0.012
+        },
+        {
+          "step": 3,
+          "tool": "get_robot_actions",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.184
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.375
+    },
+    {
+      "id": "A6",
+      "task": "先查一下展厅开放时间，再让机器人左转",
+      "ok": true,
+      "reasons": [],
+      "answer": "知识库结果：展厅开放时间为工作日上午9点至下午5点。访客到达后需要在前台登记，由工作人员引导参观。团队参观建议提前预约。 设备已连接；已执行动作：左转。",
+      "steps": 3,
+      "called": [
+        "search_kb",
+        "get_device_status",
+        "send_robot_command"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_kb",
+          "arguments": {
+            "query": "展厅开放时间"
+          },
+          "error": null,
+          "elapsed_ms": 0.332
+        },
+        {
+          "step": 2,
+          "tool": "get_device_status",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.144
+        },
+        {
+          "step": 3,
+          "tool": "send_robot_command",
+          "arguments": {
+            "action": "左转"
+          },
+          "error": null,
+          "elapsed_ms": 0.246
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.771
+    },
+    {
+      "id": "A7",
+      "task": "让机器人挥手",
+      "ok": true,
+      "reasons": [],
+      "answer": "当前设备未连接，无法执行动作「挥手」。",
+      "steps": 1,
+      "called": [
+        "get_device_status"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_device_status",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.133
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.143
+    },
+    {
+      "id": "A8",
+      "task": "机器人支持哪些动作？",
+      "ok": true,
+      "reasons": [],
+      "answer": "机器人支持的动作有：站立、坐下、前进、后退、左转、右转、挥手、急停。",
+      "steps": 1,
+      "called": [
+        "get_robot_actions"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_robot_actions",
+          "arguments": {},
+          "error": null,
+          "elapsed_ms": 0.088
+        }
+      ],
+      "result_success": true,
+      "elapsed_ms": 0.102
+    }
+  ],
+  "engineering_checks": [
+    {
+      "name": "max_steps 上限终止",
+      "ok": true,
+      "evidence": "steps=3 success=False answer=达到最大步数上限（3），任务未完成。"
+    },
+    {
+      "name": "重复调用保护",
+      "ok": true,
+      "evidence": "steps=1 success=False answer=检测到重复调用同一工具与参数，提前终止。"
+    },
+    {
+      "name": "工具超时保护",
+      "ok": true,
+      "evidence": "error=工具 slow_tool 执行超时（超过 0.05s） elapsed_ms=55.9"
+    },
+    {
+      "name": "工具白名单拦截",
+      "ok": true,
+      "evidence": "error=工具 send_robot_command 不在白名单内"
+    },
+    {
+      "name": "缺少必填参数拦截",
+      "ok": true,
+      "evidence": "error=参数校验失败: 缺少必填参数 action"
+    },
+    {
+      "name": "非法枚举值拦截",
+      "ok": true,
+      "evidence": "error=参数校验失败: action 必须在允许列表内，收到 '后空翻'，允许: ['站立', '坐下', '前进', '后退', '左转', '右转', '挥手', '急停']"
+    },
+    {
+      "name": "未知工具/未知参数拦截",
+      "ok": true,
+      "evidence": "tool=未知工具: not_exist_tool arg=参数校验失败: 未知参数 foo"
+    },
+    {
+      "name": "trace 可 JSON 序列化",
+      "ok": true,
+      "evidence": "json_len=595"
+    }
+  ]
+}

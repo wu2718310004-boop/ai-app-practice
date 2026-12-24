@@ -1,0 +1,582 @@
+[
+  {
+    "config": {
+      "alpha": 0.5,
+      "threshold": 0.0,
+      "refusal_metric": "hybrid"
+    },
+    "answerable": {
+      "ok": 12,
+      "total": 12
+    },
+    "no_answer": {
+      "ok": 0,
+      "total": 2
+    },
+    "avg_latency_ms": 0.0985,
+    "detail": [
+      {
+        "q": "展厅几点开放？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "参观展厅需要提前预约吗？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司主要做什么？",
+        "type": "normal",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "展厅是用来干什么的？",
+        "type": "synonym",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人支持哪些动作？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能挥手和转身？",
+        "type": "synonym",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人异常时怎么办？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "知识问答先走什么流程？",
+        "type": "normal",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "FAQ没有命中后怎么办？",
+        "type": "synonym",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "系统如何播报回答？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "WebSocket在系统中做什么？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人控制程序通过什么通信？",
+        "type": "normal",
+        "expect": "D06",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司食堂在哪里？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": false,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能自己开车？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": false,
+        "refused": false
+      }
+    ]
+  },
+  {
+    "config": {
+      "alpha": 0.5,
+      "threshold": 0.15,
+      "refusal_metric": "hybrid"
+    },
+    "answerable": {
+      "ok": 12,
+      "total": 12
+    },
+    "no_answer": {
+      "ok": 1,
+      "total": 2
+    },
+    "avg_latency_ms": 0.0754,
+    "detail": [
+      {
+        "q": "展厅几点开放？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "参观展厅需要提前预约吗？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司主要做什么？",
+        "type": "normal",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "展厅是用来干什么的？",
+        "type": "synonym",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人支持哪些动作？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能挥手和转身？",
+        "type": "synonym",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人异常时怎么办？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "知识问答先走什么流程？",
+        "type": "normal",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "FAQ没有命中后怎么办？",
+        "type": "synonym",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "系统如何播报回答？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "WebSocket在系统中做什么？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人控制程序通过什么通信？",
+        "type": "normal",
+        "expect": "D06",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司食堂在哪里？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": true,
+        "refused": true
+      },
+      {
+        "q": "机器人能不能自己开车？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": false,
+        "refused": false
+      }
+    ]
+  },
+  {
+    "config": {
+      "alpha": 0.5,
+      "threshold": 0.25,
+      "refusal_metric": "hybrid"
+    },
+    "answerable": {
+      "ok": 9,
+      "total": 12
+    },
+    "no_answer": {
+      "ok": 1,
+      "total": 2
+    },
+    "avg_latency_ms": 0.0752,
+    "detail": [
+      {
+        "q": "展厅几点开放？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "参观展厅需要提前预约吗？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司主要做什么？",
+        "type": "normal",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "展厅是用来干什么的？",
+        "type": "synonym",
+        "expect": "D02",
+        "ok": false,
+        "refused": true
+      },
+      {
+        "q": "机器人支持哪些动作？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能挥手和转身？",
+        "type": "synonym",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人异常时怎么办？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "知识问答先走什么流程？",
+        "type": "normal",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "FAQ没有命中后怎么办？",
+        "type": "synonym",
+        "expect": "D04",
+        "ok": false,
+        "refused": true
+      },
+      {
+        "q": "系统如何播报回答？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": false,
+        "refused": true
+      },
+      {
+        "q": "WebSocket在系统中做什么？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人控制程序通过什么通信？",
+        "type": "normal",
+        "expect": "D06",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司食堂在哪里？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": true,
+        "refused": true
+      },
+      {
+        "q": "机器人能不能自己开车？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": false,
+        "refused": false
+      }
+    ]
+  },
+  {
+    "config": {
+      "alpha": 0.5,
+      "threshold": 0.25,
+      "refusal_metric": "lexical"
+    },
+    "answerable": {
+      "ok": 11,
+      "total": 12
+    },
+    "no_answer": {
+      "ok": 2,
+      "total": 2
+    },
+    "avg_latency_ms": 0.1431,
+    "detail": [
+      {
+        "q": "展厅几点开放？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "参观展厅需要提前预约吗？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司主要做什么？",
+        "type": "normal",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "展厅是用来干什么的？",
+        "type": "synonym",
+        "expect": "D02",
+        "ok": false,
+        "refused": true
+      },
+      {
+        "q": "机器人支持哪些动作？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能挥手和转身？",
+        "type": "synonym",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人异常时怎么办？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "知识问答先走什么流程？",
+        "type": "normal",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "FAQ没有命中后怎么办？",
+        "type": "synonym",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "系统如何播报回答？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "WebSocket在系统中做什么？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人控制程序通过什么通信？",
+        "type": "normal",
+        "expect": "D06",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司食堂在哪里？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": true,
+        "refused": true
+      },
+      {
+        "q": "机器人能不能自己开车？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": true,
+        "refused": true
+      }
+    ]
+  },
+  {
+    "config": {
+      "alpha": 0.5,
+      "threshold": 0.2,
+      "refusal_metric": "lexical"
+    },
+    "answerable": {
+      "ok": 11,
+      "total": 12
+    },
+    "no_answer": {
+      "ok": 1,
+      "total": 2
+    },
+    "avg_latency_ms": 0.1235,
+    "detail": [
+      {
+        "q": "展厅几点开放？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "参观展厅需要提前预约吗？",
+        "type": "normal",
+        "expect": "D01",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司主要做什么？",
+        "type": "normal",
+        "expect": "D02",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "展厅是用来干什么的？",
+        "type": "synonym",
+        "expect": "D02",
+        "ok": false,
+        "refused": true
+      },
+      {
+        "q": "机器人支持哪些动作？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人能不能挥手和转身？",
+        "type": "synonym",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人异常时怎么办？",
+        "type": "normal",
+        "expect": "D03",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "知识问答先走什么流程？",
+        "type": "normal",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "FAQ没有命中后怎么办？",
+        "type": "synonym",
+        "expect": "D04",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "系统如何播报回答？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "WebSocket在系统中做什么？",
+        "type": "normal",
+        "expect": "D05",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "机器人控制程序通过什么通信？",
+        "type": "normal",
+        "expect": "D06",
+        "ok": true,
+        "refused": false
+      },
+      {
+        "q": "公司食堂在哪里？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": true,
+        "refused": true
+      },
+      {
+        "q": "机器人能不能自己开车？",
+        "type": "no_answer",
+        "expect": null,
+        "ok": false,
+        "refused": false
+      }
+    ]
+  }
+]

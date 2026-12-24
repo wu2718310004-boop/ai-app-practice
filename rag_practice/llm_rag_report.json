@@ -1,0 +1,82 @@
+[
+  {
+    "question": "展厅几点开放？",
+    "answer": "展厅开放时间为工作日上午9点至下午5点 [1]。",
+    "refused": false,
+    "used_llm": true,
+    "model": "deepseek-chat",
+    "citations": [
+      {
+        "marker": "[1]",
+        "chunk_id": "D01-C0",
+        "doc_id": "D01",
+        "title": "展厅参观信息",
+        "text": "展厅开放时间为工作日上午9点至下午5点。访客到达后需要在前台登记，由工作人员引导参观。团队参观建议提前预约。",
+        "score": 0.281
+      },
+      {
+        "marker": "[2]",
+        "chunk_id": "D02-C0",
+        "doc_id": "D02",
+        "title": "企业介绍",
+        "text": "公司主要提供企业数字化和人工智能应用服务，展厅用于介绍企业发展、技术能力和典型应用场景。",
+        "score": 0.122
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 187,
+      "completion_tokens": 14,
+      "total_tokens": 201
+    },
+    "elapsed_ms": 609.33
+  },
+  {
+    "question": "机器人支持哪些动作？",
+    "answer": "机器人支持站立、坐下、前进、后退、左转、右转和挥手等基础动作。[1]",
+    "refused": false,
+    "used_llm": true,
+    "model": "deepseek-chat",
+    "citations": [
+      {
+        "marker": "[1]",
+        "chunk_id": "D03-C0",
+        "doc_id": "D03",
+        "title": "机器人基础动作",
+        "text": "机器人支持站立、坐下、前进、后退、左转、右转和挥手等基础动作。执行动作前应确认设备连接状态，遇到异常可以使用急停。",
+        "score": 0.478
+      },
+      {
+        "marker": "[2]",
+        "chunk_id": "D06-C1",
+        "doc_id": "D06",
+        "title": "机器人控制通信",
+        "text": "电脑端程序负责调用控制接口，设备网络配置和连接状态会影响动作执行。",
+        "score": 0.252
+      },
+      {
+        "marker": "[3]",
+        "chunk_id": "D06-C0",
+        "doc_id": "D06",
+        "title": "机器人控制通信",
+        "text": "机器人控制程序通过官方 SDK 和 DDS 与设备通信。",
+        "score": 0.227
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 23,
+      "total_tokens": 245
+    },
+    "elapsed_ms": 542.77
+  },
+  {
+    "question": "公司食堂在哪里？",
+    "answer": "知识库中没有找到可靠依据，无法回答这个问题。",
+    "refused": true,
+    "used_llm": false,
+    "citations": [],
+    "usage": {},
+    "model": null,
+    "elapsed_ms": 0.24
+  }
+]

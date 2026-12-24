@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.sqlite
+*.sqlite3
+models/
+qdrant_store/
+qdrant_docs/
+.env
+.env.*
+*.log

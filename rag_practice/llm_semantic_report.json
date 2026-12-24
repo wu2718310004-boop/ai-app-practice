@@ -1,0 +1,72 @@
+[
+  {
+    "question": "展厅是用来干什么的？",
+    "answer": "展厅用于介绍企业发展、技术能力和典型应用场景[1]。",
+    "refused": false,
+    "used_llm": true,
+    "retrieval": "semantic",
+    "model": "deepseek-chat",
+    "citations": [
+      {
+        "marker": "[1]",
+        "chunk_id": "D02-C0",
+        "doc_id": "D02",
+        "title": "企业介绍",
+        "text": "公司主要提供企业数字化和人工智能应用服务，展厅用于介绍企业发展、技术能力和典型应用场景。",
+        "score": 0.671
+      },
+      {
+        "marker": "[2]",
+        "chunk_id": "D01-C0",
+        "doc_id": "D01",
+        "title": "展厅参观信息",
+        "text": "展厅开放时间为工作日上午9点至下午5点。访客到达后需要在前台登记，由工作人员引导参观。团队参观建议提前预约。",
+        "score": 0.628
+      },
+      {
+        "marker": "[3]",
+        "chunk_id": "D05-C0",
+        "doc_id": "D05",
+        "title": "语音播报与状态通信",
+        "text": "系统可以使用文本转语音生成播报内容，并通过 WebSocket 推送问答和设备状态变化。语音合成和语音识别属于不同环节。",
+        "score": 0.202
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 237,
+      "completion_tokens": 13,
+      "total_tokens": 250
+    },
+    "elapsed_ms": 712.41
+  },
+  {
+    "question": "公司食堂在哪里？",
+    "answer": "知识库中没有找到可靠依据，无法回答这个问题。",
+    "refused": true,
+    "used_llm": true,
+    "retrieval": "semantic",
+    "model": "deepseek-chat",
+    "citations": [],
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 11,
+      "total_tokens": 243
+    },
+    "elapsed_ms": 902.83
+  },
+  {
+    "question": "机器人能不能自己开车？",
+    "answer": "知识库中没有找到可靠依据，无法回答这个问题。",
+    "refused": true,
+    "used_llm": true,
+    "retrieval": "semantic",
+    "model": "deepseek-chat",
+    "citations": [],
+    "usage": {
+      "prompt_tokens": 222,
+      "completion_tokens": 11,
+      "total_tokens": 233
+    },
+    "elapsed_ms": 679.5
+  }
+]

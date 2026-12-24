@@ -1,0 +1,16 @@
+[
+  {"q": "展厅几点开放？", "expect_doc": "D01", "type": "normal"},
+  {"q": "参观展厅需要提前预约吗？", "expect_doc": "D01", "type": "normal"},
+  {"q": "公司主要做什么？", "expect_doc": "D02", "type": "normal"},
+  {"q": "展厅是用来干什么的？", "expect_doc": "D02", "type": "synonym"},
+  {"q": "机器人支持哪些动作？", "expect_doc": "D03", "type": "normal"},
+  {"q": "机器人能不能挥手和转身？", "expect_doc": "D03", "type": "synonym"},
+  {"q": "机器人异常时怎么办？", "expect_doc": "D03", "type": "normal"},
+  {"q": "知识问答先走什么流程？", "expect_doc": "D04", "type": "normal"},
+  {"q": "FAQ没有命中后怎么办？", "expect_doc": "D04", "type": "synonym"},
+  {"q": "系统如何播报回答？", "expect_doc": "D05", "type": "normal"},
+  {"q": "WebSocket在系统中做什么？", "expect_doc": "D05", "type": "normal"},
+  {"q": "机器人控制程序通过什么通信？", "expect_doc": "D06", "type": "normal"},
+  {"q": "公司食堂在哪里？", "expect_doc": null, "type": "no_answer"},
+  {"q": "机器人能不能自己开车？", "expect_doc": null, "type": "no_answer"}
+]

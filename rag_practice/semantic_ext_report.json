@@ -1,0 +1,272 @@
+{
+  "dataset": "ext",
+  "docs": 12,
+  "chunks": 17,
+  "answerable": 35,
+  "no_answer": 6,
+  "model": "BAAI/bge-small-zh-v1.5",
+  "results": [
+    {
+      "mode": "keyword",
+      "kw_weight": null,
+      "answerable_total": 35,
+      "top1": 32,
+      "top3": 34,
+      "no_answer_total": 6,
+      "avg_latency_ms": 0.17,
+      "no_answer_top_scores": [
+        {
+          "q": "展厅有寄存行李的收费标准吗？",
+          "top_score": 0.077
+        },
+        {
+          "q": "公司年会在哪里举办？",
+          "top_score": 0.111
+        },
+        {
+          "q": "机器人保修期是几年？",
+          "top_score": 0.333
+        },
+        {
+          "q": "展厅咖啡厅卖什么？",
+          "top_score": 0.125
+        },
+        {
+          "q": "深圳今天天气怎么样？",
+          "top_score": 0.0
+        },
+        {
+          "q": "怎么成为公司的供应商？",
+          "top_score": 0.1
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "展厅讲解大约需要多长时间？",
+          "expect": "D10",
+          "got": [
+            "D01",
+            "D10",
+            "D12"
+          ]
+        },
+        {
+          "q": "怎么预约人工讲解？",
+          "expect": "D10",
+          "got": [
+            "D07",
+            "D10",
+            "D01"
+          ]
+        },
+        {
+          "q": "最晚几点还能进馆？",
+          "expect": "D12",
+          "got": []
+        }
+      ]
+    },
+    {
+      "mode": "semantic_raw",
+      "kw_weight": null,
+      "answerable_total": 35,
+      "top1": 30,
+      "top3": 35,
+      "no_answer_total": 6,
+      "avg_latency_ms": 1.91,
+      "no_answer_top_scores": [
+        {
+          "q": "展厅有寄存行李的收费标准吗？",
+          "top_score": 0.527
+        },
+        {
+          "q": "公司年会在哪里举办？",
+          "top_score": 0.501
+        },
+        {
+          "q": "机器人保修期是几年？",
+          "top_score": 0.539
+        },
+        {
+          "q": "展厅咖啡厅卖什么？",
+          "top_score": 0.498
+        },
+        {
+          "q": "深圳今天天气怎么样？",
+          "top_score": 0.33
+        },
+        {
+          "q": "怎么成为公司的供应商？",
+          "top_score": 0.474
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "展厅主要展示什么内容？",
+          "expect": "D02",
+          "got": [
+            "D01",
+            "D02",
+            "D10"
+          ]
+        },
+        {
+          "q": "哪些因素会影响机器人动作执行？",
+          "expect": "D06",
+          "got": [
+            "D03",
+            "D06",
+            "D09"
+          ]
+        },
+        {
+          "q": "儿童参观展厅有什么要求？",
+          "expect": "D09",
+          "got": [
+            "D01",
+            "D09",
+            "D11"
+          ]
+        },
+        {
+          "q": "展厅讲解大约需要多长时间？",
+          "expect": "D10",
+          "got": [
+            "D01",
+            "D10",
+            "D07"
+          ]
+        },
+        {
+          "q": "怎么预约人工讲解？",
+          "expect": "D10",
+          "got": [
+            "D07",
+            "D10",
+            "D07"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "semantic_prefix",
+      "kw_weight": null,
+      "answerable_total": 35,
+      "top1": 32,
+      "top3": 35,
+      "no_answer_total": 6,
+      "avg_latency_ms": 2.62,
+      "no_answer_top_scores": [
+        {
+          "q": "展厅有寄存行李的收费标准吗？",
+          "top_score": 0.456
+        },
+        {
+          "q": "公司年会在哪里举办？",
+          "top_score": 0.446
+        },
+        {
+          "q": "机器人保修期是几年？",
+          "top_score": 0.498
+        },
+        {
+          "q": "展厅咖啡厅卖什么？",
+          "top_score": 0.464
+        },
+        {
+          "q": "深圳今天天气怎么样？",
+          "top_score": 0.338
+        },
+        {
+          "q": "怎么成为公司的供应商？",
+          "top_score": 0.469
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "展厅主要展示什么内容？",
+          "expect": "D02",
+          "got": [
+            "D01",
+            "D02",
+            "D11"
+          ]
+        },
+        {
+          "q": "哪些因素会影响机器人动作执行？",
+          "expect": "D06",
+          "got": [
+            "D03",
+            "D06",
+            "D09"
+          ]
+        },
+        {
+          "q": "儿童参观展厅有什么要求？",
+          "expect": "D09",
+          "got": [
+            "D01",
+            "D09",
+            "D11"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "kw_weight": 0.25,
+      "answerable_total": 35,
+      "top1": 33,
+      "top3": 35,
+      "no_answer_total": 6,
+      "avg_latency_ms": 3.08,
+      "no_answer_top_scores": [
+        {
+          "q": "展厅有寄存行李的收费标准吗？",
+          "top_score": 0.592
+        },
+        {
+          "q": "公司年会在哪里举办？",
+          "top_score": 0.584
+        },
+        {
+          "q": "机器人保修期是几年？",
+          "top_score": 0.624
+        },
+        {
+          "q": "展厅咖啡厅卖什么？",
+          "top_score": 0.598
+        },
+        {
+          "q": "深圳今天天气怎么样？",
+          "top_score": 0.253
+        },
+        {
+          "q": "怎么成为公司的供应商？",
+          "top_score": 0.602
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "展厅讲解大约需要多长时间？",
+          "expect": "D10",
+          "got": [
+            "D01",
+            "D10",
+            "D12"
+          ]
+        },
+        {
+          "q": "怎么预约人工讲解？",
+          "expect": "D10",
+          "got": [
+            "D07",
+            "D10",
+            "D07"
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "合成小语料扩展评测，不能当生产指标；numpy 后端"
+}

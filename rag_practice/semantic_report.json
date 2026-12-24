@@ -1,0 +1,126 @@
+{
+  "model": "BAAI/bge-small-zh-v1.5",
+  "load_seconds": 0.14,
+  "corpus_docs": 6,
+  "chunks": 8,
+  "questions": 14,
+  "results": [
+    {
+      "mode": "keyword",
+      "kw_weight": null,
+      "answerable_total": 12,
+      "top1": 10,
+      "top3": 12,
+      "no_answer_total": 2,
+      "avg_latency_ms": 0.12,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.143
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.2
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "展厅是用来干什么的？",
+          "expect": "D02",
+          "got": [
+            "D01",
+            "D02"
+          ]
+        },
+        {
+          "q": "系统如何播报回答？",
+          "expect": "D05",
+          "got": [
+            "D04",
+            "D05"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "semantic_raw",
+      "kw_weight": null,
+      "answerable_total": 12,
+      "top1": 11,
+      "top3": 11,
+      "no_answer_total": 2,
+      "avg_latency_ms": 1.95,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.425
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.568
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "WebSocket在系统中做什么？",
+          "expect": "D05",
+          "got": [
+            "D06",
+            "D06",
+            "D04"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "semantic_prefix",
+      "kw_weight": null,
+      "answerable_total": 12,
+      "top1": 11,
+      "top3": 12,
+      "no_answer_total": 2,
+      "avg_latency_ms": 2.88,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.38
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.526
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "WebSocket在系统中做什么？",
+          "expect": "D05",
+          "got": [
+            "D06",
+            "D04",
+            "D05"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "kw_weight": 0.25,
+      "answerable_total": 12,
+      "top1": 12,
+      "top3": 12,
+      "no_answer_total": 2,
+      "avg_latency_ms": 3.04,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.535
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.644
+        }
+      ],
+      "top1_misses": []
+    }
+  ]
+}

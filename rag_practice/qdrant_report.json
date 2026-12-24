@@ -1,0 +1,112 @@
+{
+  "backend": "qdrant-local",
+  "path": "qdrant_store",
+  "model": "BAAI/bge-small-zh-v1.5",
+  "chunks": 8,
+  "results": {
+    "semantic_raw": {
+      "mode": "semantic_raw",
+      "kw_weight": null,
+      "answerable_total": 12,
+      "top1": 11,
+      "top3": 11,
+      "no_answer_total": 2,
+      "avg_latency_ms": 2.03,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.425
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.568
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "WebSocket在系统中做什么？",
+          "expect": "D05",
+          "got": [
+            "D06",
+            "D06",
+            "D04"
+          ]
+        }
+      ]
+    },
+    "semantic_prefix": {
+      "mode": "semantic_prefix",
+      "kw_weight": null,
+      "answerable_total": 12,
+      "top1": 11,
+      "top3": 12,
+      "no_answer_total": 2,
+      "avg_latency_ms": 3.17,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.38
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.526
+        }
+      ],
+      "top1_misses": [
+        {
+          "q": "WebSocket在系统中做什么？",
+          "expect": "D05",
+          "got": [
+            "D06",
+            "D04",
+            "D05"
+          ]
+        }
+      ]
+    },
+    "hybrid_kw0.25": {
+      "mode": "hybrid",
+      "kw_weight": 0.25,
+      "answerable_total": 12,
+      "top1": 12,
+      "top3": 12,
+      "no_answer_total": 2,
+      "avg_latency_ms": 3.53,
+      "no_answer_top_scores": [
+        {
+          "q": "公司食堂在哪里？",
+          "top_score": 0.535
+        },
+        {
+          "q": "机器人能不能自己开车？",
+          "top_score": 0.644
+        }
+      ],
+      "top1_misses": []
+    }
+  },
+  "sample_query": {
+    "query": "展厅几点开放？",
+    "top": [
+      {
+        "score": 0.689,
+        "chunk_id": "D01-C0",
+        "doc_id": "D01",
+        "title": "展厅参观信息"
+      },
+      {
+        "score": 0.448,
+        "chunk_id": "D02-C0",
+        "doc_id": "D02",
+        "title": "企业介绍"
+      },
+      {
+        "score": 0.294,
+        "chunk_id": "D04-C0",
+        "doc_id": "D04",
+        "title": "知识问答流程"
+      }
+    ]
+  },
+  "note": "Qdrant 本地持久模式，非服务端集群；14题小样本"
+}

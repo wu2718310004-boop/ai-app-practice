@@ -1,0 +1,19 @@
+# 核心（离线评测与 FastAPI 服务）
+numpy
+fastapi
+uvicorn
+httpx
+pytest
+
+# RAG 语义检索（首次运行自动下载 bge-small-zh-v1.5，约 92MB）
+fastembed==0.10.0
+tokenizers<1.0
+onnxruntime
+qdrant-client
+
+# 文档导入（txt/md/docx/pdf）
+python-docx
+pypdf
+
+# 真实 LLM 生成 / Agent LLMPlanner（可选，需通过环境变量配置 API Key）
+# 不配置 Key 时，所有默认评测与测试均可离线运行
