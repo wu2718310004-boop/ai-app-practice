@@ -1,6 +1,6 @@
 # RAG 实践项目（从基线到语义检索 + Qdrant 向量库）
 
-> 目标：在**不碰公司代码**的前提下，从关键词 RAG 基线开始，逐步加 TF-IDF 向量、真实中文 Embedding、混合检索、引用/拒答、真实大模型生成、Qdrant 本地向量库；每一步保留真实评测与边界。Rerank 尚未做。
+> 从关键词 RAG 基线开始，逐步加入 TF-IDF 向量、中文语义 Embedding、混合检索、引用/拒答、真实大模型生成、Qdrant 本地向量库与文档导入；每一步保留可复现脚本与评测报告。
 
 ## 为什么先做这个
 - G1 的知识问答就是「FAQ 匹配 + 2/3-gram 关键词检索 + Top-3 + Prompt 调 DeepSeek」。
@@ -60,12 +60,12 @@ python -m pytest -q test_qdrant_store.py  # Qdrant 本地向量库与 SemanticRe
 python -m pytest -q test_doc_loader.py test_ingest_docs.py
 ```
 
-## 每一步在做什么（面试能讲清楚）
+## 每一步在做什么
 1. 文档解析：本项目用纯文本/Markdown；企业级要用 PDF/Word 解析（PyMuPDF、python-docx）。
 2. 切分（chunk）：按段落切，保留标题；企业级要考虑 chunk_size、overlap、按语义切。
 3. 检索：字符 2/3-gram 的词集合重叠打分，取 Top-K；企业级用 Embedding 向量 + 混合检索。
 4. 生成：把检索到的片段拼进 Prompt 交给 LLM；这里用「抽取式回答」模拟，便于离线评测。
-5. 评测：命中证据、回答正确率、耗时——这是 G1 缺失但企业面试必问的部分。
+5. 评测：命中证据、回答正确率、耗时——用于量化检索与拒答效果。
 
 ## 实测结果（G1 同类语料 14 题，2026-12-20 复跑确认真实数字）
 - 关键词基线：Top-1 10/14 = 71.4%，Top-3 12/14 = 85.7%，平均检索约 0.068ms。
@@ -75,8 +75,7 @@ python -m pytest -q test_doc_loader.py test_ingest_docs.py
 
 ### 阶段2：TF-IDF 向量 + 混合检索（2026-12-18 实测）
 - `python eval_vector.py`：G1 同类片段 8、词表 317；关键词 Top1/Top3 为 10/12、12/12；TF-IDF Top1/Top3 为 9/12、12/12；混合检索 Top1/Top3 为 11/12、12/12；无答案题当前阈值 0.25 时拒答 2/2。
-- **重要边界**：TF-IDF 仍是字面权重，不是语义 Embedding；它单独用 Top1 只有 9/12，反而低于关键词基线 10/12，但和关键词混合后升到 11/12——这正说明"混合检索取长补短"的价值。同义问仍共享字面 2-gram，拒答仍靠阈值；本项目后续已经加入 bge-small-zh 语义检索，结果见阶段 5。
-- 面试正确说法：G1 现有是关键词检索；我理解了向量检索（TF-IDF/Embedding→向量→余弦相似度→TopK）和混合检索的原理，并在练习项目里对比过，但**没有在 G1 原项目里接入向量库，Qdrant 属于独立练习项目**。
+- **结果解读**：TF-IDF 仍是字面权重，不是语义 Embedding；它单独用 Top1 只有 9/12，反而低于关键词基线 10/12，但和关键词混合后升到 11/12——这说明"混合检索取长补短"的价值。同义问仍共享字面 2-gram，拒答仍靠阈值；后续加入 bge-small-zh 语义检索，结果见阶段 5。
 
 ### 阶段3：带引用 + 拒答的问答评测（2026-12-20 实测）
 `python grounded_answer.py` 对比了 5 组配置（可答题 12 题 / 无答案题 2 题）：
@@ -88,8 +87,7 @@ python -m pytest -q test_doc_loader.py test_ingest_docs.py
 | **lexical 阈值 0.25（默认）** | **11/12** | **2/2** |
 | lexical 阈值 0.20 | 11/12 | 1/2 |
 - 默认采用 `lexical 0.25 + 混合排序`（实测最优折中）：11/12 可答题命中、2/2 无答案拒答；`GroundedRAG.answer()` 返回 answer + citations（chunk_id/标题/片段/分数）或拒答。
-- **关键发现**：无答案题"机器人能不能自己开车？"的混合分高达 0.283，高于 3 个正常题的 Top 分——**用混合分做单一阈值无法兼顾**；改用词面门槛做拒答判断后 2/2 才过关，但代价是 1 个同义问（"展厅是用来干什么的？"）被误杀。
-- 面试正确说法：我自己实现并评测了引用+拒答策略，发现阈值是取舍、单一信号不够，所以企业需要 Embedding/重排/更好拒答与评测集；**这不代表我在 G1 或生产中做过这些**。
+- **关键发现**：无答案题"机器人能不能自己开车？"的混合分高达 0.283，高于 3 个正常题的 Top 分——用混合分做单一阈值无法兼顾；改用词面门槛做拒答判断后 2/2 才过关，但代价是 1 个同义问（"展厅是用来干什么的？"）被误杀。阈值本质上是取舍，单一信号不足以可靠拒答。
 
 ### 阶段4：RAG 回答接入真实大模型（2026-12-20 实测）
 - 新增 `llm_rag.py`：检索阶段复用 grounded_answer（混合检索+词面门槛）；拒答时不调用模型；命中则把带编号的资料片段拼进 Prompt 调 `deepseek-chat`，要求只用资料、带 `[编号]` 引用、资料不足明确说不知道。`max_tokens` 默认 300。
@@ -136,7 +134,7 @@ python -m pytest -q test_doc_loader.py test_ingest_docs.py
 - `qdrant_store.py`：`QdrantVectorStore` 建 collection `g1_chunks`（512维、Distance.COSINE），写 point payload（chunk_id/doc_id/title/text），支持 reindex/search、模型不一致拒绝、重开复用落盘数据。
 - `semantic_rag.py`：`SemanticRetriever(backend="qdrant", qdrant_path=...)` 可选使用 Qdrant；`llm_rag.py` 的 semantic 模式默认走 Qdrant。实测 14 题（Qdrant 后端）与 numpy 结果一致：`semantic_raw` Top1 11/12、Top3 11/12；`semantic_prefix` 11/12、12/12；`hybrid(kw=0.25)` 12/12、12/12；8 chunks，查询“展厅几点开放？”Top1 D01（0.689）。报告：`qdrant_report.json`。
 - 测试：`test_qdrant_store.py` **3 passed**（持久化查询、模型不一致、SemanticRetriever Qdrant 后端重开复用）。
-- 边界：数据量仅 8 片段，**没有做 ANN 性能压测、集群/高可用/大规模 benchmark**；不能说“用了 Qdrant 生产集群”。SQLite 自研存储保留为对照实现；chromadb 两次 pip 解析卡死已放弃。
+- 限制：数据量仅 8 片段，未做 ANN 性能压测、集群/高可用或大规模 benchmark；SQLite 自研存储保留为对照实现。
 
 ### 阶段8：文档导入 + 扩展评测（2026-12-21 实测）
 - 文档导入 `doc_loader.py`：支持 `.txt/.md/.docx/.pdf`（Markdown 取 `# 标题`；docx 段落+表格行；pdf 用 `pypdf` 逐页 `extract_text`）；空文本 PDF（扫描件）明确抛错，不做 OCR；输出 `[{id,title,text,source_path,source_type}]` 可直接喂 `rag.build_index` / `SemanticRetriever(documents=...)`。
@@ -151,15 +149,9 @@ python -m pytest -q test_doc_loader.py test_ingest_docs.py
 | **混合(kw=0.25)** | **33/35** | **35/35** | 3.08ms | **0.624** |
 
 - 真实结论：小 14 题集上混合 12/12 的结果**不能外推**；扩展到 41 题后混合 Top1 是 33/35（miss 的两题都与人⼯讲解 D10 相关，Top3 仍覆盖）；语义/混合对无答案题仍高分（最高 0.624），所以检索相似度 ≠ 有答案，拒答仍要门槛+模型校验+更大评测。报告：`semantic_ext_report.json`。
-- 边界：全部是合成语料，非真实企业文档；PDF 不支持扫描/OCR/复杂表格；规模小；未做 Rerank。
+- 限制：全部为合成语料；PDF 不支持扫描件/OCR/复杂表格；规模小，未做 Rerank。
 
 ## 动手练习（请亲自做一遍）
 1. 把 `rag.py` 里 ngrams 的 n 从 2 改成 3，重跑 eval.py，观察命中率变化。
 2. 在 `answer()` 里加最低分阈值（参考阈值实验），让无答案问题返回"没有找到相关内容"。
 3. 往 corpus.py 加一篇你自己的文档，加 2 个测试问题，看系统能否召回。
-
-## 明确边界（不要写进简历）
-- 这是**练习项目**，不是 G1 的真实源码，也不是已上线的产品。
-- 已使用本地 Embedding（bge-small-zh-v1.5）和 **Qdrant 本地模式**；Rerank 尚未实现，不能宣称使用过。SQLite 自研向量存储作为对照。
-- 默认离线 `grounded_answer.answer()` 是抽取式拼答案；`llm_rag.py` 可选调用真实 DeepSeek 生成（已小样本实测 3 题/2 题），但**没有做全量评测**，不要宣称生产效果。
-- Agent 工具调用在另一练习项目 `../agent_practice/`。`RulePlanner` 是规则规划器；`LLMPlanner` 已用 `deepseek-chat` 完成一次真实工具调用验证（1 任务/2 步/1785 tokens），不是全面评测。

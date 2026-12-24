@@ -34,13 +34,11 @@ python -m pytest -q test_mcp_server.py     # 2 passed（子进程协议测试）
   - `tools/call send_robot_command("后空翻")` 返回 `isError=true` 且含参数校验信息；
   - 未知方法 -32601、坏 JSON -32700、ping 正常。
 
-## 边界（必须如实讲，不能吹）
+## 实现边界
 1. **未使用官方 MCP SDK**，是按 JSON-RPC/MCP 协议自己写的最小实现；协议版本按客户端传回。
 2. **没有与 Claude Desktop / Cursor 等真实 MCP 客户端联调**；只做了自己的子进程协议测试。
 3. 工具与 `agent_practice` 相同：设备状态/动作是本地模拟；`search_kb` 是关键词+TF-IDF，不接真实 Qdrant 或 LLM。
 4. 无鉴权、无 TLS/HTTP 传输、无多客户端并发、无生产监控。
-5. 面试可讲：“我按 MCP 协议写过最小 stdio 工具服务，理解 initialize/tools/list/tools/call 和错误边界；未用官方 SDK 和桌面客户端实测，MCP 是理解而非生产经验。”
-
 ## 后续可选
 - 用官方 mcp SDK 或接入真实 MCP 客户端验证互操作性；
 - 把工具换成 Qdrant + LLM 版；加更多工具 Schema；记录调用日志。

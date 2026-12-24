@@ -43,7 +43,7 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/rag/ask" -Method Post -Content
   - `POST /api/agent/run` “先查一下展厅开放时间，再让机器人左转” → HTTP 200，`steps=3`，工具顺序 `search_kb → get_device_status → send_robot_command`，回答含“左转”。
   - `GET /api/history` 测试验证可写入并读回（见 `test_history_persists`）。
 
-## 边界（简历/面试必须如实讲）
+## 实现边界
 1. **不是生产服务**：无登录鉴权、无权限隔离、无并发压测、无限流/监控；只监听本地。
 2. **RAG 仍是练习版**：默认接口是关键词 + TF-IDF 基线。可选语义模式使用 bge-small-zh、关键词混合检索和 Qdrant 本地模式。语料规模和评测集有限，未做 Rerank 或生产级压测。
 3. **Agent 规划器**：HTTP 服务默认使用 RulePlanner。独立的 LLMPlanner 已用模型完成一次真实工具调用验证，本服务保留 use_llm 作为显式开关。
@@ -57,4 +57,3 @@ Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/rag/ask" -Method Post -Content
 - 更大评测集和 badcase 回归（当前仅 14 题/6 篇合成文档，小样本），比较 TF-IDF、bge 语义与 Qdrant 路径的拒答/延迟。
 - 文档导入（PDF/Word）与切片、权限/审计、多轮历史。
 - Rerank 与更完整的线上监控；当前只做本地日志聚合的基础指标，未做 Rerank。
-- 已脱敏后公开；简历中只能标注“个人练习项目”。
